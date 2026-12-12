@@ -19,6 +19,8 @@ run_*darwin*
 {{- if not .is_linux }}
 # Linux-only
 run_*linux*
+.config/systemd
+.config/systemd/**
 {{- end }}
 
 {{- if or (not .is_linux) (ne .chezmoi.hostname "smed") }}

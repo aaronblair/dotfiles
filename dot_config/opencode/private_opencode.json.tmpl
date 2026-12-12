@@ -6,6 +6,7 @@
   "small_model": "openai/gpt-5.6-luna",
   {{- end }}
   "share": "disabled",
+  "disabled_providers": ["openrouter", "ollama-cloud"],
   {{- if $hasBifrost }}
   "providers": {
     "bifrost-openrouter": {
@@ -50,32 +51,9 @@
         }
       }
     },
-    "ollama-cloud": {
-      "models": {
-        "deepseek-v4-pro": {
-          "disabled": true
-        },
-        "deepseek-v4-pro:0813": {
-          "disabled": true
-        }
-      }
-    },
     "opencode-go": {
       "models": {
         "deepseek-v4-pro": {
-          "disabled": true
-        }
-      }
-    },
-    "openrouter": {
-      "models": {
-        "deepseek/deepseek-v4-pro": {
-          "disabled": true
-        },
-        "deepseek/deepseek-v4-pro-0813": {
-          "disabled": true
-        },
-        "~deepseek/deepseek-pro-latest": {
           "disabled": true
         }
       }
@@ -96,18 +74,15 @@
     },
     "bifrost-anthropic": {
       "name": "Bifrost Anthropic",
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@opencode/ai/providers/anthropic-compatible",
       "settings": {
-        "baseURL": "{env:BIFROST_BASE_URL}/v1",
+        "baseURL": "{env:BIFROST_BASE_URL}/anthropic/v1",
         "apiKey": "{env:BIFROST_VIRTUAL_KEY}"
       },
-      "headers": {
-        "x-model-provider": "anthropic"
-      },
       "models": {
-        "claude-fable-5-2": { "name": "Claude Fable 5.2", "family": "claude", "capabilities": { "tools": true, "reasoning": { "supported": true }, "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1000000, "output": 128000 }, "modelID": "anthropic/claude-fable-5-2" },
-        "claude-sonnet-5-5": { "name": "Claude Sonnet 5.5", "family": "claude", "capabilities": { "tools": true, "reasoning": { "supported": true }, "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1000000, "output": 128000 }, "modelID": "anthropic/claude-sonnet-5-5" },
-        "claude-haiku-5-5": { "name": "Claude Haiku 5.5", "family": "claude", "capabilities": { "tools": true, "reasoning": { "supported": true }, "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1000000, "output": 128000 }, "modelID": "anthropic/claude-haiku-5-5" },
+        "claude-fable-5-2": { "name": "Claude Fable 5.2", "family": "claude", "capabilities": { "tools": true, "reasoning": { "supported": true }, "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1000000, "output": 128000 } },
+        "claude-sonnet-5-5": { "name": "Claude Sonnet 5.5", "family": "claude", "capabilities": { "tools": true, "reasoning": { "supported": true }, "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1000000, "output": 128000 } },
+        "claude-haiku-5-5": { "name": "Claude Haiku 5.5", "family": "claude", "capabilities": { "tools": true, "reasoning": { "supported": true }, "input": ["text", "image"], "output": ["text"] }, "limit": { "context": 1000000, "output": 128000 } },
         "claude-opus-5-5": {
           "name": "Claude Opus 5.5",
           "family": "claude",

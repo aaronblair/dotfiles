@@ -30,6 +30,18 @@
         "tencent/hy4-flash": { "name": "Hy4 Flash", "family": "hy", "capabilities": { "tools": true }, "limit": { "context": 1048576, "output": 32768 }, "modelID": "openrouter/tencent/hy4-flash" },
         "minimax/minimax-m3.1-flash": { "name": "MiniMax M3.1 Flash", "family": "minimax", "capabilities": { "tools": true }, "limit": { "context": 1048576, "output": 32768 }, "modelID": "openrouter/minimax/minimax-m3.1-flash" },
         "meta/muse-ember-1.1": { "name": "Muse Ember 1.1 (free)", "family": "muse", "capabilities": { "tools": true }, "limit": { "context": 1048576, "output": 32768 }, "modelID": "openrouter/meta/muse-ember-1.1:free" },
+        "deepseek/deepseek-v4.1-flash-1214": {
+          "name": "DeepSeek V4.1 Flash 1214 (OpenRouter)",
+          "family": "deepseek",
+          "capabilities": {
+            "tools": true
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          },
+          "modelID": "openrouter/deepseek/deepseek-v4.1-flash-1214"
+        },
         "deepseek/deepseek-v4.1-flash-1017": {
           "name": "DeepSeek V4.1 Flash 1017 (OpenRouter)",
           "family": "deepseek",
@@ -342,7 +354,7 @@
       },
       "models": {
         "deepseek-flash": {
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 1214 (Direct)",
           "family": "deepseek",
           "tool_call": true,
           "reasoning": false,

@@ -51,6 +51,8 @@ run_*linux*
 .claude/**
 .codex
 .codex/**
+.dsh
+.dsh/**
 .gemini
 .gemini/**
 .config/agent-policy

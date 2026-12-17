@@ -18,9 +18,9 @@ This is a Chezmoi source repo for macOS and Linux dotfiles. Edit source files he
 ## Recommended Flow
 
 - When making changes, aim to finish the full loop: edit source, validate rendered output, run `chezmoi diff`, and dry-run broad changes before stopping.
-- If live application is the natural next step, recommend `chezmoi apply --verbose` and ask for approval before running it.
-- After changes are applied, verify with `chezmoi diff` and `chezmoi verify`.
-- Once the work is validated, recommend committing and pushing the completed change set. Only commit or push when the user explicitly requests it.
+- A request to deploy a named config to a named host authorizes applying that target on that host. Otherwise, ask before applying it. Check source and live drift first, preserve unrelated changes, and run `chezmoi apply` for only the requested target.
+- For deployment to another host, sync the changed Chezmoi source file to that host's source checkout and render it there. After applying, verify the target with scoped `chezmoi diff` and `chezmoi verify`, and check the application when feasible.
+- Host deployment does not authorize a Git commit or a push to `origin`. Only commit or publish when the user explicitly requests it.
 - Before committing, inspect `git status --short`, `git diff --find-renames`, and `git log --oneline -10`; stage only intended files.
 
 ## Common Commands
@@ -71,4 +71,4 @@ This is a Chezmoi source repo for macOS and Linux dotfiles. Edit source files he
 
 - `README.md`, `AGENTS.md`, repo-local agent/tooling directories, and `.gitignore` are ignored by Chezmoi and should not be expected to apply to target machines.
 - `.chezmoitemplates/` contains source-only include templates for chezmoi rendering; it is not a managed target directory.
-- Do not run `chezmoi apply` without user approval; it mutates the live home directory.
+- Do not run `chezmoi apply` outside the approved targets and hosts.
